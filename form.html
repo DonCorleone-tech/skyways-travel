@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYWAYS | Elite Membership Application</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --charcoal: #121212;
+            --gold: #B8860B;
+            --white: #FFFFFF;
+            --soft-border: rgba(184, 134, 11, 0.3);
+            --transition: all 0.5s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--charcoal); color: var(--white); line-height: 1.6; }
+        h1, h2, .cinzel { font-family: 'Cinzel', serif; letter-spacing: 3px; color: var(--gold); }
+
+        /* UNIVERSAL NAV */
+        nav { position: fixed; top: 0; width: 100%; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 2000; background: rgba(0,0,0,0.8); border-bottom: 1px solid var(--soft-border); }
+        .logo-text { color: var(--white); text-decoration: none; font-size: 1.5rem; font-weight: bold; }
+        .nav-links a { color: var(--white); text-decoration: none; margin-left: 20px; font-size: 0.7rem; text-transform: uppercase; }
+
+        /* FORM BOX */
+        .form-section { padding: 150px 10% 100px; display: flex; justify-content: center; }
+        .form-container { background: #1a1a1a; padding: 60px; width: 100%; max-width: 800px; border: 1px solid var(--soft-border); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .form-header { text-align: center; margin-bottom: 50px; }
+        .form-header p { text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; color: #888; }
+
+        .input-group { margin-bottom: 30px; }
+        .input-group label { display: block; margin-bottom: 10px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%; padding: 15px; background: transparent; border: 1px solid #333; color: white; outline: none; transition: var(--transition);
+        }
+        .input-group input:focus { border-color: var(--gold); }
+
+        .submit-btn { width: 100%; padding: 20px; background: var(--gold); color: var(--charcoal); border: none; font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; }
+        .submit-btn:hover { background: var(--white); }
+
+        @media (max-width: 768px) { .nav-links { display: none; } .form-container { padding: 30px; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo-text">SKYWAYS</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="tiers.html">Tiers</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+<section class="form-section">
+    <div class="form-container">
+        <div class="form-header">
+            <p>Private Invitation</p>
+            <h1>Membership Inquiry</h1>
+        </div>
+        
+        <form action="https://formspree.io/f/xjgaykkq" method="POST">
+            
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name" placeholder="Enter your full legal name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="_replyto" placeholder="client@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Desired Tier</label>
+                <select name="membership_tier">
+                    <option value="Silver">Silver Member</option>
+                    <option value="Gold">Gold Member</option>
+                    <option value="Platinum">Platinum Member (Invitation Only)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Primary Travel Region</label>
+                <input type="text" name="travel_region" placeholder="e.g. Europe, East Africa, Caribbean">
+            </div>
+
+            <div class="input-group">
+                <label>Annual Travel Frequency</label>
+                <select name="travel_frequency">
+                    <option value="1-5">1-5 Trips</option>
+                    <option value="5-15">5-15 Trips</option>
+                    <option value="15plus">15+ Trips</option>
+                </select>
+            </div>
+
+            <input type="hidden" name="_next" value="https://your-domain.com/index.html">
+            
+            <input type="text" name="_gotcha" style="display:none">
+
+            <button type="submit" class="submit-btn">Submit Application</button>
+        </form>
+    </div>
+</section>
+   
+        </div>
+    </section>
+
+</body>
+</html>

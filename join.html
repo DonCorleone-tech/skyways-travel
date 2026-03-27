@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join SKYWAYS | The Global Travel Community</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0b132b;
+            --gold: #d4af37;
+            --white: #ffffff;
+            --light-gray: #f4f4f4;
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* 1. RESET & BASE STYLES */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; color: var(--navy); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, .cinzel { font-family: 'Cinzel', serif; text-transform: uppercase; letter-spacing: 3px; }
+
+        /* 2. NAVIGATION (Sticky Navbar) */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 3000; background: rgba(11, 19, 43, 0.9);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            transition: var(--transition);
+        }
+        .logo { color: var(--gold); text-decoration: none; font-size: 1.8rem; font-weight: 700; }
+        .nav-links { display: flex; gap: 15px; list-style: none; }
+        .nav-links a { color: var(--white); text-decoration: none; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* 3. HERO SECTION */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--white);
+            background: linear-gradient(rgba(11, 20, 43, 0.7), rgba(11, 20, 43, 0.7)), 
+                        url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+        }
+        .hero-content { max-width: 800px; animation: fadeInUp 1.2s ease-out; }
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 20px; color: var(--gold); }
+        .hero p { font-size: 1.1rem; margin-bottom: 40px; font-weight: 300; letter-spacing: 2px; }
+        .btn { padding: 18px 35px; border: 1px solid var(--gold); text-decoration: none; display: inline-block; font-size: 0.8rem; letter-spacing: 2px; transition: var(--transition); text-transform: uppercase; cursor: pointer; }
+        .btn-gold { background: var(--gold); color: var(--navy); font-weight: 700; margin-right: 15px; }
+        .btn-gold:hover { background: transparent; color: var(--gold); }
+
+        /* 4. WHY JOIN SECTION (Grid) */
+        .section-padding { padding: 100px 10%; text-align: center; }
+        .benefit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 60px; }
+        .benefit-card { padding: 40px; background: var(--white); border: 1px solid #eee; transition: var(--transition); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .benefit-card:hover { transform: scale(1.05); border-color: var(--gold); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .benefit-card h3 { font-size: 1.2rem; margin-bottom: 15px; color: var(--gold); }
+
+        /* 5. APPLICATION FORM (Formspree Ready) */
+        .form-section { background: var(--light-gray); padding: 100px 10%; }
+        .form-container { max-width: 900px; margin: 0 auto; background: var(--white); padding: 60px; border-radius: 4px; box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; }
+        .form-group { margin-bottom: 20px; }
+        .full-width { grid-column: span 2; }
+        label { display: block; margin-bottom: 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--navy); }
+        input, select, textarea { width: 100%; padding: 15px; border: 1px solid #ddd; font-family: 'Inter', sans-serif; outline: none; transition: 0.3s; }
+        input:focus { border-color: var(--gold); }
+
+        /* 6. COMMUNITY GALLERY */
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; padding: 0 10%; margin-top: 50px; }
+        .gallery-item { height: 300px; overflow: hidden; position: relative; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+        .gallery-item:hover img { transform: scale(1.2); }
+
+        /* 7. STATISTICS SECTION */
+        .stats-section { background: var(--navy); color: var(--gold); padding: 80px 10%; display: flex; justify-content: space-around; flex-wrap: wrap; text-align: center; }
+        .stat-box h2 { font-size: 3rem; margin-bottom: 10px; }
+        .stat-box p { color: var(--white); font-size: 0.8rem; letter-spacing: 2px; }
+
+        /* 8. FOOTER */
+        footer { background: var(--navy); color: var(--white); padding: 80px 10% 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; border-top: 1px solid var(--gold); }
+        .footer-col h4 { color: var(--gold); margin-bottom: 20px; font-size: 0.9rem; }
+        .footer-col p, .footer-col li { font-size: 0.8rem; opacity: 0.8; margin-bottom: 10px; list-style: none; }
+        .footer-col a { color: var(--white); text-decoration: none; }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">SKYWAYS</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="tiers.html">Tiers</a></li>
+            <li><a href="benefits.html">Benefits</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="join.html" style="color:var(--gold)">Join</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Join the Skyways Global Travel Community</h1>
+            <p>Connect with a world of exclusivity, luxury, and bespoke travel privileges.</p>
+            <a href="#apply" class="btn btn-gold">Apply for Membership</a>
+            <a href="benefits.html" class="btn">Explore Benefits</a>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="cinzel">Why Join Skyways</h2>
+        <div class="benefit-grid">
+            <div class="benefit-card"><h3>Private Jets</h3><p>Exclusive access to charter flight privileges worldwide.</p></div>
+            <div class="benefit-card"><h3>Hotel Upgrades</h3><p>Complimentary suite upgrades at our 5-star partner hotels.</p></div>
+            <div class="benefit-card"><h3>VIP Concierge</h3><p>Global airport assistance to bypass all queues seamlessly.</p></div>
+            <div class="benefit-card"><h3>Elite Events</h3><p>Invitations to private networking galas in luxury hubs.</p></div>
+            <div class="benefit-card"><h3>Bespoke Tours</h3><p>Personalized itineraries created for the modern explorer.</p></div>
+            <div class="benefit-card"><h3>Personal Butler</h3><p>Dedicated travel assistance available 24/7 globally.</p></div>
+        </div>
+    </section>
+
+    <section class="form-section" id="apply">
+        <div class="form-container">
+            <h2 class="cinzel" style="margin-bottom: 40px;">Membership Application</h2>
+            <form action="https://formspree.io/f/xnjgpndy" method="POST" class="form-grid">
+                <div class="form-group"><label>Full Name</label><input type="text" name="name" required></div>
+                <div class="form-group"><label>Email Address</label><input type="email" name="email" required></div>
+                <div class="form-group"><label>Phone Number</label><input type="tel" name="phone"></div>
+                <div class="form-group"><label>Country</label><input type="text" name="country"></div>
+                <div class="form-group"><label>Membership Tier</label>
+                    <select name="tier">
+                        <option value="silver">Silver Membership</option>
+                        <option value="gold">Gold Membership</option>
+                        <option value="platinum">Platinum Membership</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Travel Frequency</label>
+                    <select name="frequency">
+                        <option>1-5 Trips/Year</option>
+                        <option>5-10 Trips/Year</option>
+                        <option>10+ Trips/Year</option>
+                    </select>
+                </div>
+                <div class="form-group full-width"><label>Why do you want to join?</label><textarea name="reason" rows="4"></textarea></div>
+                <div class="full-width"><button type="submit" class="btn btn-gold" style="width:100%">Submit Application</button></div>
+            </form>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="cinzel">The Skyways Lifestyle</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=500&q=60" alt="Yacht"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109c0f3?auto=format&fit=crop&w=500&q=60" alt="Jet"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=500&q=60" alt="Resort"></div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stat-box"><h2>50+</h2><p>Destinations</p></div>
+        <div class="stat-box"><h2>5000+</h2><p>Global Members</p></div>
+        <div class="stat-box"><h2>120+</h2><p>Hotel Partners</p></div>
+    </section>
+
+    <footer>
+        <div class="footer-col">
+            <h4>About Skyways</h4>
+            <p>A private community for the world's most discerning travelers.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Leadership</h4>
+            <ul>
+                <li>Natasha Wekesa - CEO</li>
+                <li>Taha Hebatullah - Operations</li>
+                <li>Valencia Wanjiru - Finance</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tiers.html">Tiers</a></li>
+                <li><a href="join.html">Join Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <p>Email: contact@skyways.com</p>
+            <p>Nairobi, Kenya</p>
+        </div>
+    </footer>
+
+</body>
+</html>

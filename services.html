@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYWAYS | Premium Travel Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --burgundy: #6B1E3B;
+            --cream: #FFF5E6;
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --dark: #2A0E19;
+            --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* 1. RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--dark); background-color: var(--white); line-height: 1.8; }
+        h1, h2, h3, h4, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 700; color: var(--burgundy); }
+
+        /* 2. NAVIGATION (Burgundy/Cream) */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 25px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 2000; transition: var(--transition);
+        }
+        nav.scrolled { background: var(--burgundy); padding: 15px 5%; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+
+        .logo-wrapper { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .favicon-diamond { width: 18px; height: 18px; background: var(--gold); transform: rotate(45deg); border: 1px solid var(--cream); }
+        .logo-text { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--cream); letter-spacing: 5px; }
+
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { color: var(--cream); text-decoration: none; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* 3. HERO SECTION */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--cream);
+            background: linear-gradient(rgba(42, 14, 25, 0.5), rgba(42, 14, 25, 0.5)), 
+                        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .hero-content { max-width: 900px; animation: fadeInBlur 2s ease; }
+        .hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); color: var(--cream); margin-bottom: 20px; font-style: italic; }
+        .hero p { font-size: 1.1rem; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 40px; color: var(--gold); }
+        .btn { padding: 18px 40px; border: 1px solid var(--gold); display: inline-block; text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; transition: var(--transition); }
+        .btn-gold { background: var(--gold); color: var(--burgundy); font-weight: 700; margin-right: 15px; }
+        .btn-gold:hover { background: transparent; color: var(--gold); }
+
+        /* 4. SERVICE BLOCKS 1-12 (Grid Layout) */
+        .section-padding { padding: 120px 10%; text-align: center; }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 60px; }
+        .service-card { background: var(--white); border: 1px solid #eee; overflow: hidden; transition: var(--transition); text-align: left; }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--burgundy); box-shadow: 0 20px 40px rgba(107, 30, 59, 0.1); }
+        .service-img { height: 250px; background: #eee; overflow: hidden; }
+        .service-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+        .service-card:hover .service-img img { transform: scale(1.1); }
+        .service-info { padding: 30px; }
+        .service-info h3 { font-size: 1.6rem; margin-bottom: 15px; }
+        .service-info p { font-size: 0.9rem; color: #555; margin-bottom: 20px; }
+
+        /* BLOCK 13: TESTIMONIALS */
+        .service-testimonials { background: var(--cream); padding: 100px 15%; text-align: center; }
+        .testi-quote { font-size: 1.8rem; color: var(--burgundy); font-style: italic; margin-bottom: 20px; }
+
+        /* BLOCK 14: PARTNERS */
+        .partners-section { padding: 80px 10%; background: var(--white); border-top: 1px solid #eee; }
+        .partner-carousel { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 30px; }
+        .partner-carousel span { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--burgundy); opacity: 0.6; cursor: pointer; }
+        .partner-carousel span:hover { opacity: 1; transform: scale(1.1); }
+
+        /* BLOCK 15: CTA BANNER */
+        .cta-banner { background: var(--burgundy); color: var(--cream); padding: 100px 10%; text-align: center; }
+        .cta-banner h2 { color: var(--gold); font-size: 2.5rem; margin-bottom: 20px; }
+
+        /* 5. FOOTER (Burgundy/Cream) */
+        footer { background: var(--burgundy); color: var(--cream); padding: 100px 10% 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 60px; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 25px; letter-spacing: 2px; text-transform: uppercase; }
+        .footer-col li { list-style: none; margin-bottom: 12px; font-size: 0.85rem; opacity: 0.8; }
+        .footer-col a { color: var(--cream); text-decoration: none; transition: 0.3s; }
+        .footer-col a:hover { color: var(--gold); padding-left: 5px; }
+
+        /* ANIMATIONS */
+        @keyframes fadeInBlur { from { opacity: 0; filter: blur(10px); transform: scale(1.05); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            footer { grid-template-columns: 1fr; text-align: center; }
+            .section-padding { padding: 80px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo-wrapper">
+            <div class="favicon-diamond"></div>
+            <span class="logo-text">SKYWAYS</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>Elevated Hospitality</p>
+            <h1>Experience Skyways Premium Travel Services</h1>
+            <div style="margin-top: 30px;">
+                <a href="booking.html" class="btn btn-gold">Book a Service</a>
+                <a href="destinations.html" class="btn">Explore Destinations</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title">Our Bespoke Offerings</h2>
+        <p class="section-subtitle">Meticulously crafted solutions for the global elite.</p>
+        
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=600&q=80" alt="Private Jets">
+                </div>
+                <div class="service-info">
+                    <span style="color:var(--gold); font-size: 0.7rem; font-weight: bold;">AVIATION</span>
+                    <h3>Private Jet Charters</h3>
+                    <p>Exclusive access to a global fleet of mid-size to long-range private aircraft.</p>
+                    <a href="services.html" style="color:var(--burgundy); font-weight: bold; text-decoration: underline;">Inquire Now</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600&q=80" alt="Hotels">
+                </div>
+                <div class="service-info">
+                    <span style="color:var(--gold); font-size: 0.7rem; font-weight: bold;">HOSPITALITY</span>
+                    <h3>Elite Hotel Bookings</h3>
+                    <p>Priority access and complimentary upgrades at the world's most prestigious properties.</p>
+                    <a href="services.html" style="color:var(--burgundy); font-weight: bold; text-decoration: underline;">View Hotels</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=600&q=80" alt="Tours">
+                </div>
+                <div class="service-info">
+                    <span style="color:var(--gold); font-size: 0.7rem; font-weight: bold;">EXPERIENCE</span>
+                    <h3>Curated Tour Packages</h3>
+                    <p>Hand-crafted journeys through the Swiss Alps, African Safaris, and Asian hidden gems.</p>
+                    <a href="services.html" style="color:var(--burgundy); font-weight: bold; text-decoration: underline;">Explore Packages</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=600&q=80" alt="Cruise">
+                </div>
+                <div class="service-info">
+                    <h3>Yacht & Cruise Charters</h3>
+                    <p>Private sailings across the Mediterranean and Caribbean on luxury mega-yachts.</p>
+                    <a href="services.html" style="color:var(--burgundy); font-weight: bold; text-decoration: underline;">Set Sail</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Corporate">
+                </div>
+                <div class="service-info">
+                    <h3>Corporate Solutions</h3>
+                    <p>Seamless executive travel management and bespoke retreats for global firms.</p>
+                    <a href="services.html" style="color:var(--burgundy); font-weight: bold; text-decoration: underline;">Partner With Us</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=600&q=80" alt="Concierge">
+                </div>
+                <div class="service-info">
+                    <h3>24/7 Lifestyle Butler</h3>
+                    <p>Dedicated personal assistance for dining, events, and last-minute requests.</p>
+                    <a href="services.html" style="color:var(--burgundy); font-weight: bold; text-decoration: underline;">Join VIP</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-testimonials">
+        <p class="testi-quote">"The private aviation team at Skyways redefined what seamless travel means to me. From my door to the terminal, every detail was effortless."</p>
+        <p><strong>Lord Julian Sterling</strong> | Platinum Member</p>
+    </section>
+
+    <section class="partners-section">
+        <div class="partner-carousel">
+            <span>EMIRATES</span>
+            <span>QATAR AIRWAYS</span>
+            <span>FOUR SEASONS</span>
+            <span>ST. REGIS</span>
+            <span>KENYA AIRWAYS</span>
+            <span>SILVERSEA</span>
+        </div>
+    </section>
+
+    <section class="cta-banner" id="booking">
+        <h2>Book Your Luxury Experience Today</h2>
+        <p style="margin-bottom: 30px; font-weight: 300;">Our advisors are waiting to craft your next masterclass in travel.</p>
+        <a href="contact.html" class="btn btn-gold">Contact an Advisor</a>
+    </section>
+
+    <footer>
+        <div class="footer-col">
+            <h4 class="serif">Skyways</h4>
+            <p>Providing excellence in global travel management and bespoke hospitality services.</p>
+            <p>office@skyways.com | +254 702 508 395</p>
+        </div>
+        <div class="footer-col">
+            <h4>Service Links</h4>
+            <ul>
+                <li>Flight Charters</li>
+                <li>Villa Portfolio</li>
+                <li>Yacht Leasing</li>
+                <li>Corporate Travel</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Access</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="team.html">Our Team</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Journal</h4>
+            <p>Subscribe for exclusive service updates.</p>
+            <div style="margin-top: 15px;">
+                <input type="text" placeholder="Email" style="padding: 10px; width: 60%; background: none; border: 1px solid #444; color: white;">
+                <button style="padding: 10px; background: var(--gold); border: none; cursor: pointer;">Join</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 80) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+    </script>
+</body>
+</html>

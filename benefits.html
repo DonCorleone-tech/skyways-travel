@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYWAYS | Membership Benefits & Privileges</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald: #0f4c5c;
+            --gold: #d4af37;
+            --cream: #f9f7f3;
+            --white: #ffffff;
+            --dark: #0a2e38;
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* 1. RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--dark); background-color: var(--white); line-height: 1.7; }
+        h1, h2, h3, h4, .serif { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--emerald); }
+
+        /* 2. NAVIGATION (Universal Skyways Nav) */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 25px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 2000; transition: var(--transition);
+            background: rgba(15, 76, 92, 0.1);
+        }
+        nav.scrolled { background: var(--emerald); padding: 15px 5%; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+
+        .logo-wrapper { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .favicon-diamond { width: 20px; height: 20px; background: var(--gold); transform: rotate(45deg); border: 1px solid var(--white); }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--white); letter-spacing: 4px; }
+
+        .nav-links { display: flex; gap: 20px; list-style: none; }
+        .nav-links a { color: var(--white); text-decoration: none; font-size: 0.7rem; letter-spacing: 1px; transition: 0.3s; opacity: 0.8; text-transform: uppercase; }
+        .nav-links a:hover { color: var(--gold); opacity: 1; }
+
+        /* 3. HERO SECTION */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--cream);
+            background: linear-gradient(rgba(15, 76, 92, 0.6), rgba(15, 76, 92, 0.6)), 
+                        url('https://images.unsplash.com/photo-1578991624414-276ef23a534f?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+        }
+        .hero-content { max-width: 900px; animation: fadeInUp 1.5s ease; }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom: 20px; color: var(--gold); }
+        .hero p { font-size: 1.1rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 40px; font-weight: 300; }
+        .btn { padding: 18px 40px; border: 1px solid var(--gold); text-decoration: none; display: inline-block; font-size: 0.75rem; letter-spacing: 2px; transition: var(--transition); text-transform: uppercase; }
+        .btn-gold { background: var(--gold); color: var(--emerald); font-weight: 700; margin-right: 15px; }
+        .btn-gold:hover { background: transparent; color: var(--gold); }
+
+        /* 4. BENEFITS GRID (Blocks 1-6) */
+        .section-padding { padding: 120px 10%; text-align: center; }
+        .section-title { font-size: 3rem; margin-bottom: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 60px; }
+        .benefit-card { padding: 50px 30px; background: var(--white); border: 1px solid #eee; transition: var(--transition); text-align: left; }
+        .benefit-card:hover { transform: translateY(-15px); border-color: var(--gold); box-shadow: 0 30px 60px rgba(15, 76, 92, 0.1); }
+        .benefit-card i { font-size: 2rem; color: var(--gold); margin-bottom: 20px; display: block; }
+        .benefit-card h3 { margin-bottom: 15px; font-size: 1.5rem; }
+
+        /* 5. HOTEL PERKS BLOCK (Block 7) */
+        .hotel-perks { background: var(--cream); padding: 100px 10%; display: flex; align-items: center; gap: 60px; }
+        .hotel-content { flex: 1; text-align: left; }
+        .hotel-image { flex: 1; height: 500px; background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80') center/cover; box-shadow: 20px 20px 0 var(--gold); }
+
+        /* 6. REWARDS PROGRAM BLOCK (Block 8) */
+        .rewards-banner { background: var(--emerald); color: var(--cream); padding: 80px 10%; text-align: center; }
+        .rewards-banner h2 { color: var(--gold); font-size: 2.5rem; margin-bottom: 20px; }
+
+        /* 7. PARTNERS SECTION (Block 14) */
+        .partners-section { padding: 80px 10%; background: var(--white); border-top: 1px solid #eee; }
+        .partner-flex { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 40px; opacity: 0.6; }
+        .partner-flex span { font-weight: 700; letter-spacing: 2px; color: var(--emerald); }
+
+        /* 8. FOOTER */
+        footer { background: var(--dark); color: var(--cream); padding: 100px 10% 40px; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 50px; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 25px; text-transform: uppercase; font-size: 0.8rem; }
+        .footer-col li { list-style: none; margin-bottom: 12px; font-size: 0.85rem; opacity: 0.7; }
+        .footer-col a { color: var(--cream); text-decoration: none; }
+
+        /* RESPONSIVENESS FIXES */
+        @media (max-width: 1024px) {
+            nav { padding: 15px 5%; }
+            .nav-links { display: none; }
+            .hotel-perks { flex-direction: column; }
+            footer { grid-template-columns: 1fr; }
+        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo-wrapper">
+            <div class="favicon-diamond"></div>
+            <span class="logo-text">SKYWAYS</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>Privilege Redefined</p>
+            <h1>Exclusive Benefits for Skyways Members</h1>
+            <div style="margin-top: 30px;">
+                <a href="membership.html" class="btn btn-gold">Join Membership</a>
+                <a href="tiers.html" class="btn">Explore Tiers</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title">Luxury Travel Privileges</h2>
+        <p style="max-width: 700px; margin: 0 auto 40px; color: #666;">Experience a world where every detail is managed, and every boundary is removed.</p>
+        <div class="grid-3">
+            <div class="benefit-card">
+                <h3>VIP Airport Services</h3>
+                <p>Fast-track security, private terminal access, and luxury chauffeur transfers directly to your aircraft.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Priority Boarding</h3>
+                <p>Never wait in line. Enjoy seamless, first-to-board access across all our partner airlines worldwide.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Private Transfers</h3>
+                <p>Our fleet of luxury vehicles and professional chauffeurs await you at every destination for total privacy.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="hotel-perks">
+        <div class="hotel-image"></div>
+        <div class="hotel-content">
+            <h2 class="serif" style="font-size: 2.5rem; margin-bottom: 20px;">Hospitality Without Equal</h2>
+            <p style="margin-bottom: 25px;">Skyways members enjoy status-match benefits at the world's most prestigious hotel groups.</p>
+            <ul style="list-style: none; color: var(--emerald); font-weight: 600;">
+                <li>✦ Guaranteed Room Upgrades</li>
+                <li>✦ Complimentary Fine-Dining Breakfast</li>
+                <li>✦ Late 4:00 PM Check-out</li>
+                <li>✦ Exclusive "Member Only" Nightly Rates</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="rewards-banner">
+        <h2>The Skyways Diamond Program</h2>
+        <p style="max-width: 800px; margin: 0 auto; font-weight: 300; letter-spacing: 1px;">Earn points for every mile traveled and every stay booked. Redeem for private jet flight hours, luxury villa retreats, and invite-only cultural galas.</p>
+        <a href="#" class="btn btn-gold" style="margin-top: 40px;">View Rewards Catalog</a>
+    </section>
+
+    <section class="section-padding" style="background: var(--cream);">
+        <h2 class="serif">Member Reflections</h2>
+        <p style="font-size: 1.6rem; font-style: italic; margin-top: 40px; color: var(--emerald);">"The concierge support is what sets Skyways apart. They managed to secure a private dinner at the Great Wall of China with only 24 hours notice. Truly elite."</p>
+        <p style="margin-top: 20px; font-weight: bold; letter-spacing: 2px;">— MARCELO SILVA, PLATINUM MEMBER</p>
+    </section>
+
+    <section class="partners-section">
+        <div class="partner-flex">
+            <span>EMIRATES</span>
+            <span>AMAN</span>
+            <span>QATAR AIRWAYS</span>
+            <span>FOUR SEASONS</span>
+            <span>ST. REGIS</span>
+            <span>NETJETS</span>
+        </div>
+    </section>
+
+    <section style="background: var(--emerald); color: var(--white); padding: 100px 10%; text-align: center;">
+        <h2 style="color: var(--gold); font-size: 3rem; margin-bottom: 25px;">Ready to Claim Your Benefits?</h2>
+        <p style="margin-bottom: 40px; opacity: 0.8; letter-spacing: 2px;">Begin your journey into a life less ordinary today.</p>
+        <a href="contact.html" class="btn btn-gold">Contact an Advisor</a>
+    </section>
+
+    <footer>
+        <div class="footer-col">
+            <h4 class="serif" style="color:var(--gold); font-size: 1.5rem;">Skyways</h4>
+            <p style="opacity:0.7; font-size:0.85rem;">Redefining the standard of luxury travel and hospitality since 2024. Serving the global elite with absolute discretion.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tiers.html">Tiers</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="contact.html">Support</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Executives</h4>
+            <ul>
+                <li>Natasha Wekesa - CEO</li>
+                <li>Taha Hebatullah - Ops</li>
+                <li>Valencia Wanjiru - Finance</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+    <h4 class="cinzel" style="color:var(--gold); margin-bottom: 20px;">Luxury Journal</h4>
+    <p style="font-size: 0.8rem; margin-bottom: 15px; opacity: 0.8;">Subscribe for exclusive travel invitations and community updates.</p>
+    
+    <form action="https://formspree.io/f/xwvrlkgz" method="POST" style="display: flex; flex-direction: column; gap: 10px;">
+        <input type="email" name="newsletter_email" placeholder="Your Email Address" required 
+               style="padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid #444; color: white; outline: none;">
+        
+        <input type="hidden" name="source" value="Footer Newsletter">
+        
+        <button type="submit" style="padding: 12px; background: var(--gold); border: none; color: var(--navy); font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;">
+            Subscribe
+        </button>
+    </form>
+    </div>
+</footer>
+    <script>
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 80) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYWAYS | Bespoke Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root { --navy: #0A2540; --gold: #D4AF37; --white: #ffffff; }
+        body { font-family: 'Montserrat', sans-serif; background: #fdfdfd; margin: 0; color: var(--navy); }
+        nav { background: var(--navy); padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { color: var(--gold); font-family: 'Cinzel'; font-size: 1.5rem; text-decoration: none; }
+        
+        .booking-hero { background: var(--navy); color: var(--white); padding: 100px 10%; text-align: center; }
+        .main-content { padding: 80px 10%; display: grid; grid-template-columns: 2fr 1fr; gap: 50px; }
+        
+        .booking-card { background: white; padding: 40px; border: 1px solid #eee; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .sidebar { background: #f9f9f9; padding: 30px; border-left: 4px solid var(--gold); height: fit-content; }
+        
+        input, select { width: 100%; padding: 12px; margin: 10px 0 25px; border: 1px solid #ddd; }
+        .book-btn { background: var(--navy); color: var(--gold); border: none; padding: 15px 30px; width: 100%; cursor: pointer; font-weight: bold; text-transform: uppercase; }
+        
+        @media (max-width: 900px) { .main-content { grid-template-columns: 1fr; } }
+        .sidebar-card {
+    transition: var(--transition);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.sidebar-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">SKYWAYS</a>
+    </nav>
+<section class="booking-hero">
+    <h1 style="color: var(--gold); font-family: 'Cinzel';">Reserve Your Journey</h1>
+    <p>Bespoke itineraries curated by our Operations team.</p>
+</section>
+
+<div class="main-content">
+    <div class="booking-card">
+        <h3>Travel Details</h3>
+        
+        <form action="https://formspree.io/f/mbdzgljb" method="POST">
+            
+            <label>Destination</label>
+            <select name="destination">
+                <option value="Maasai Mara">Maasai Mara, Kenya</option>
+                <option value="Santorini">Santorini, Greece</option>
+                <option value="Kyoto">Kyoto, Japan</option>
+                <option value="Swiss Alps">Swiss Alps, Switzerland</option>
+            </select>
+
+            <label>Departure Date</label>
+            <input type="date" name="departure_date" required>
+
+            <label>Number of Travelers</label>
+            <input type="number" name="traveler_count" placeholder="1" required>
+
+            <label>Accommodation Preference</label>
+            <select name="accommodation_type">
+                <option value="Private Villa">Private Villa</option>
+                <option value="Penthouse Suite">Penthouse Suite</option>
+                <option value="Luxury Safari Camp">Luxury Safari Camp</option>
+            </select>
+
+            <input type="text" name="_gotcha" style="display:none">
+
+            <input type="hidden" name="_next" value="https://yourwebsite.com/index.html">
+
+            <button type="submit" class="book-btn">Request Itinerary</button>
+        </form>
+        </div>
+</div>
+   
+        </div>
+
+        <div class="sidebar">
+            <h4 style="font-family: 'Cinzel';">Concierge Support</h4>
+            <p style="font-size: 0.9rem; margin: 15px 0;">Need assistance with your booking? Our Operations Manager, <strong>Taha Hebatullah</strong>, is available for VIP consultations.</p>
+            <p style="font-size: 0.8rem;"><strong>Email:</strong> t.hebatullah@skyways.com</p>
+            <p style="font-size: 0.8rem;"><strong>Hotline:</strong> +254 797 552 057</p>
+        </div>
+    </div>
+
+</body>
+</html>

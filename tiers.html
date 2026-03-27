@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYWAYS | Membership Tiers & Privileges</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --space-navy: #0b132b;
+            --gold: #d4af37;
+            --white: #ffffff;
+            --soft-gray: #f8f9fa;
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* 1. RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; color: var(--space-navy); background-color: var(--white); line-height: 1.6; }
+        h1, h2, h3, h4, .cinzel { font-family: 'Cinzel', serif; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* 2. NAVIGATION (Universal Skyways Nav) */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 25px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 2000; transition: var(--transition);
+            background: rgba(11, 19, 43, 0.2);
+        }
+        nav.scrolled { background: var(--space-navy); padding: 10px 5%; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        .logo-wrapper { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .favicon-diamond { width: 20px; height: 20px; background: var(--gold); transform: rotate(45deg); border: 1px solid var(--white); }
+        .logo-text { font-family: 'Cinzel', serif; font-size: 1.6rem; color: var(--white); letter-spacing: 4px; }
+
+        .nav-links { display: flex; gap: 20px; list-style: none; }
+        .nav-links a { color: var(--white); text-decoration: none; font-size: 0.7rem; letter-spacing: 1px; transition: 0.3s; opacity: 0.8; }
+        .nav-links a:hover { color: var(--gold); opacity: 1; }
+
+        /* 3. HERO SECTION */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--white);
+            background: linear-gradient(rgba(11, 19, 43, 0.7), rgba(11, 19, 43, 0.7)), 
+                        url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+        }
+        .hero-content { max-width: 900px; animation: fadeInUp 1.5s ease; }
+        .hero h1 { font-size: clamp(2rem, 6vw, 4rem); margin-bottom: 20px; color: var(--gold); }
+        .hero p { font-size: 1rem; letter-spacing: 4px; margin-bottom: 40px; font-weight: 300; }
+        .btn { padding: 18px 35px; border: 1px solid var(--gold); text-decoration: none; display: inline-block; font-size: 0.75rem; letter-spacing: 2px; transition: var(--transition); text-transform: uppercase; }
+        .btn-gold { background: var(--gold); color: var(--space-navy); font-weight: 700; margin-right: 15px; }
+        .btn-gold:hover { background: transparent; color: var(--gold); }
+
+        /* 4. MEMBERSHIP CARDS (Block 3-5) */
+        .section-padding { padding: 100px 10%; text-align: center; }
+        .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 60px; }
+        .tier-card { padding: 60px 40px; border: 1px solid #eee; background: var(--white); transition: var(--transition); position: relative; }
+        .tier-card:hover { transform: translateY(-15px); border-color: var(--gold); box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+        .tier-card h3 { font-size: 1.8rem; margin-bottom: 10px; color: var(--space-navy); }
+        .tier-card .price { font-size: 2rem; color: var(--gold); display: block; margin-bottom: 30px; }
+        .tier-card ul { text-align: left; list-style: none; margin-bottom: 40px; }
+        .tier-card li { margin-bottom: 15px; border-bottom: 1px solid #f0f0f0; padding-bottom: 10px; font-size: 0.9rem; color: #555; }
+
+        /* 5. COMPARISON TABLE (Block 6) */
+        .table-wrap { overflow-x: auto; margin-top: 60px; }
+        table { width: 100%; border-collapse: collapse; background: var(--white); }
+        th, td { padding: 20px; border: 1px solid #eee; text-align: center; }
+        th { background: var(--space-navy); color: var(--gold); }
+        .check { color: var(--gold); font-weight: bold; font-size: 1.2rem; }
+
+        /* 6. STATS BLOCK (Block 14) */
+        .stats-bar { background: var(--space-navy); color: var(--gold); padding: 60px 10%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .stat-item h2 { font-size: 3rem; margin-bottom: 5px; }
+        .stat-item p { color: var(--white); font-size: 0.8rem; letter-spacing: 2px; }
+
+        /* 7. MEMBERSHIP PROCESS (Block 13) */
+        .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 50px; }
+        .process-step { padding: 30px; background: var(--soft-gray); position: relative; text-align: left; }
+        .step-num { font-size: 3rem; color: var(--gold); opacity: 0.3; position: absolute; top: 10px; right: 10px; font-family: 'Cinzel', serif; }
+
+        /* 8. FOOTER */
+        footer { background: var(--space-navy); color: var(--white); padding: 100px 10% 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 50px; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 25px; font-size: 0.8rem; }
+        .footer-col li { list-style: none; margin-bottom: 12px; font-size: 0.85rem; opacity: 0.7; }
+        .footer-col a { color: var(--white); text-decoration: none; }
+
+        /* 9. RESPONSIVENESS FIXES */
+        @media (max-width: 1024px) {
+            nav { padding: 10px 3%; }
+            .nav-links { gap: 10px; }
+            .nav-links a { font-size: 0.55rem; letter-spacing: 1px; }
+            .logo-text { font-size: 1.2rem; letter-spacing: 2px; }
+            .favicon-diamond { width: 15px; height: 15px; }
+            .stats-bar, .process-grid { grid-template-columns: 1fr 1fr; }
+        }
+        
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo-wrapper">
+            <div class="favicon-diamond"></div>
+            <span class="logo-text">SKYWAYS</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="tiers.html">Tiers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>Elevated Status</p>
+            <h1>Choose Your Skyways Membership Tier</h1>
+            <div style="margin-top: 30px;">
+                <a href="join.html" class="btn btn-gold">Join Now</a>
+                <a href="benefits.html" class="btn">View Benefits</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="tiers">
+        <h2 class="cinzel">The Tiers of Luxury</h2>
+        <div class="tier-grid">
+            <div class="tier-card">
+                <h3>Silver</h3>
+                <span class="price">$1,200/yr</span>
+                <ul>
+                    <li>Priority regional booking</li>
+                    <li>24/7 Concierge Support line</li>
+                    <li>Annual Silver Member Galas</li>
+                    <li>Global Lounge Pass (10 uses)</li>
+                </ul>
+                <a href="join.html" class="btn btn-gold">Join Now</a>
+            </div>
+            <div class="tier-card" style="border: 2px solid var(--gold);">
+                <h3 style="color:var(--gold)">Gold</h3>
+                <span class="price">$3,500/yr</span>
+                <ul>
+                    <li>Unlimited Global Lounge Access</li>
+                    <li>Automatic Hotel Suite Upgrades</li>
+                    <li>15% Partner Cruise discounts</li>
+                    <li>Dedicated Luxury Travel Advisor</li>
+                </ul>
+                <a href="join.html" class="btn btn-gold">Join Now</a>
+            </div>
+            <div class="tier-card">
+                <h3>Platinum</h3>
+                <span class="price">$8,000/yr</span>
+                <ul>
+                    <li>Private Jet Priority Booking</li>
+                    <li>Personal Travel Butler 24/7</li>
+                    <li>Invite-Only Global VIP Events</li>
+                    <li>Complimentary First Class Transfers</li>
+                </ul>
+                <a href="join.html" class="btn btn-gold">Join Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="compare" style="background: var(--soft-gray);">
+        <h2 class="cinzel">Detailed Privilege Comparison</h2>
+        
+        <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>Privilege Feature</th>
+                    <th>Silver</th>
+                    <th>Gold</th>
+                    <th>Platinum</th>
+                </tr>
+                <tr>
+                    <td>Priority Booking</td>
+                    <td class="check">✔</td>
+                    <td class="check">✔</td>
+                    <td class="check">✔</td>
+                </tr>
+                <tr>
+                    <td>VIP Airport Lounges</td>
+                    <td>10 Passes</td>
+                    <td class="check">✔ Unlimited</td>
+                    <td class="check">✔ Unlimited</td>
+                </tr>
+                <tr>
+                    <td>Hotel Room Upgrades</td>
+                    <td>-</td>
+                    <td class="check">✔</td>
+                    <td class="check">✔</td>
+                </tr>
+                <tr>
+                    <td>Personal Travel Butler</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="check">✔</td>
+                </tr>
+                <tr>
+                    <td>Private Jet Services</td>
+                    <td>-</td>
+                    <td>Referral Only</td>
+                    <td class="check">✔ Priority</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="cinzel">The Journey to Membership</h2>
+        <div class="process-grid">
+            <div class="process-step">
+                <span class="step-num">01</span>
+                <h4>Apply</h4>
+                <p>Submit your profile for review by our membership board.</p>
+            </div>
+            <div class="process-step">
+                <span class="step-num">02</span>
+                <h4>Choose Tier</h4>
+                <p>Select the level of access that fits your lifestyle.</p>
+            </div>
+            <div class="process-step">
+                <span class="step-num">03</span>
+                <h4>Confirm</h4>
+                <p>Finalize your credentials and luxury status.</p>
+            </div>
+            <div class="process-step">
+                <span class="step-num">04</span>
+                <h4>Enjoy</h4>
+                <p>Experience the world anew with bespoke support.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <div class="stat-item"><h2>50+</h2><p>Destinations</p></div>
+        <div class="stat-item"><h2>5k+</h2><p>Elite Members</p></div>
+        <div class="stat-item"><h2>100+</h2><p>Partner Hotels</p></div>
+        <div class="stat-item"><h2>25+</h2><p>Airline Partners</p></div>
+    </div>
+
+    <footer>
+        <div class="footer-col">
+            <h4 class="cinzel" style="color:var(--gold)">Skyways</h4>
+            <p style="opacity:0.7; font-size:0.85rem;">Excellence in travel management and bespoke hospitality since 2024. Headquartered in Nairobi, Kenya.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Board Directory</h4>
+            <ul>
+                <li>Natasha Wekesa - CEO</li>
+                <li>Taha Hebatullah - Ops</li>
+                <li>Valencia Wanjiru - Finance</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Newsletter</h4>
+            <p>Join our elite travel journal list.</p>
+            <div style="margin-top: 15px;">
+                <input type="email" placeholder="Email Address" style="padding:10px; width:100%; background:none; border:1px solid #444; color:white; margin-bottom: 10px;">
+                <button style="width:100%; padding:10px; background:var(--gold); border:none; color:var(--space-navy); font-weight:bold; cursor:pointer;">Subscribe</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 80) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+    </script>
+</body>
+</html>

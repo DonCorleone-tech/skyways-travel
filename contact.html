@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYWAYS | Contact Our Global Concierge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #001f3f;
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --light-gray: #f8f9fa;
+            --border: rgba(212, 175, 55, 0.3);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* 1. RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Roboto', sans-serif; color: var(--midnight); background-color: var(--white); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--midnight); }
+
+        /* 2. NAVIGATION (Midnight/Gold) */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 25px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 2000; transition: var(--transition);
+        }
+        nav.scrolled { background: var(--midnight); padding: 15px 5%; box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+
+        .logo-wrapper { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .favicon-diamond { width: 18px; height: 18px; background: var(--gold); transform: rotate(45deg); border: 1px solid var(--white); }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--white); letter-spacing: 4px; font-weight: 900; }
+
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { color: var(--white); text-decoration: none; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* 3. HERO SECTION */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--white);
+            background: linear-gradient(rgba(0, 31, 63, 0.7), rgba(0, 31, 63, 0.7)), 
+                        url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+        }
+        .hero-content { max-width: 900px; animation: fadeInUp 1.2s ease; }
+        .hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); color: var(--white); margin-bottom: 20px; font-weight: 900; }
+        .hero p { font-size: 1.1rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 40px; color: var(--gold); }
+        .btn { padding: 18px 40px; border: 1px solid var(--gold); display: inline-block; text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; transition: var(--transition); cursor: pointer; }
+        .btn-gold { background: var(--gold); color: var(--midnight); font-weight: 700; margin-right: 15px; }
+        .btn-gold:hover { background: transparent; color: var(--gold); }
+
+        /* 4. CONTACT FORM BLOCKS 1-3 */
+        .contact-container { padding: 120px 10%; display: grid; grid-template-columns: 1.5fr 1fr; gap: 80px; }
+        .contact-form-box h2 { font-size: 2.8rem; margin-bottom: 30px; }
+        .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 15px; border: 1px solid #ddd; font-family: 'Roboto', sans-serif; background: var(--light-gray); outline: none; transition: 0.3s; }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--gold); background: var(--white); }
+        .contact-form textarea { grid-column: span 2; height: 150px; }
+        .form-btn { grid-column: span 2; background: var(--midnight); color: var(--white); border: none; padding: 20px; cursor: pointer; text-transform: uppercase; letter-spacing: 3px; font-weight: 700; transition: 0.3s; }
+        .form-btn:hover { background: var(--gold); color: var(--midnight); }
+
+        /* 5. SERVICE INFO & HQ BLOCK 4-6 */
+        .info-card { padding: 40px; background: var(--midnight); color: var(--white); height: 100%; }
+        .info-card h3 { color: var(--gold); margin-bottom: 25px; font-size: 1.8rem; }
+        .info-card p { margin-bottom: 15px; font-weight: 300; font-size: 0.95rem; }
+        .map-placeholder { height: 250px; background: #222; margin-top: 30px; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; }
+
+        /* 6. TEAM CONTACTS BLOCK 10 */
+        .team-directory { padding: 100px 10%; background: var(--light-gray); text-align: center; }
+        .team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 60px; }
+        .team-contact-card { padding: 30px 15px; background: var(--white); border-bottom: 3px solid var(--gold); transition: var(--transition); }
+        .team-contact-card:hover { transform: translateY(-10px); }
+        .team-contact-card h4 { font-size: 1.1rem; margin-bottom: 5px; }
+        .team-contact-card p { font-size: 0.75rem; color: var(--gold); font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .team-contact-card a { font-size: 0.8rem; color: #777; word-break: break-all; }
+
+        /* 7. FAQ BLOCK 11 */
+        .faq-section { padding: 100px 10%; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; text-align: left; }
+        .faq-item { margin-bottom: 30px; border-left: 2px solid var(--gold); padding-left: 20px; }
+
+        /* 8. PARTNER LOGOS BLOCK 14 */
+        .partner-wrap { padding: 60px 10%; background: var(--white); border-top: 1px solid #eee; }
+        .partner-flex { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 30px; opacity: 0.5; }
+        .partner-flex span { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.2rem; }
+
+        /* 9. CTA BANNER BLOCK 15 */
+        .cta-banner { background: var(--midnight); color: var(--white); padding: 80px 10%; text-align: center; }
+        .cta-banner h2 { color: var(--gold); font-size: 2.5rem; margin-bottom: 25px; }
+
+        /* 10. FOOTER (Midnight/Gold) */
+        footer { background: var(--midnight); color: var(--white); padding: 100px 10% 40px; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px; }
+        .footer-col h4 { color: var(--gold); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; font-size: 0.8rem; }
+        .footer-col li { list-style: none; margin-bottom: 15px; font-size: 0.85rem; opacity: 0.6; }
+        .footer-col a { color: var(--white); text-decoration: none; }
+        .newsletter-input { display: flex; margin-top: 20px; }
+        .newsletter-input input { padding: 12px; border: 1px solid #444; background: transparent; color: white; flex: 1; }
+        .newsletter-input button { padding: 12px 20px; background: var(--gold); border: none; font-weight: bold; cursor: pointer; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 1024px) {
+            .contact-container, .team-grid, .faq-section, footer { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo-wrapper">
+            <div class="favicon-diamond"></div>
+            <span class="logo-text">SKYWAYS</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>At Your Service, Worldwide</p>
+            <h1>Get in Touch with Skyways</h1>
+            <div style="margin-top: 30px;">
+                <a href="form.html" class="btn btn-gold">Send a Message</a>
+                <a href="booking.html" class="btn">Book Your Trip</a>
+            </div>
+        </div>
+    </section>
+
+  <section class="contact-container" id="form">
+    <div class="contact-form-box">
+        <h2>Luxury Travel Inquiry</h2>
+        <p style="margin-bottom: 40px; color: #777;">Our private advisors are ready to curate your next masterpiece of a journey. Please provide your details below.</p>
+        
+        <form class="contact-form" action="https://formspree.io/f/xwvrlkgz" method="POST">
+            
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="_replyto" placeholder="Your Email (vip@gmail.com)" required>
+            
+            <input type="text" name="_subject" placeholder="Subject (Bespoke Maasai Mara Trip)" style="grid-column: span 2;">
+            
+            <textarea name="message" placeholder="Your Message or Travel Requirements" rows="5"></textarea>
+            
+            <input type="text" name="_gotcha" style="display:none">
+
+            <input type="hidden" name="_next" value="https://yourwebsite.com/index.html">
+            
+            <button type="submit" class="form-btn">Submit Inquiry</button>
+        </form>
+    </div>
+</section>
+</section>
+           
+        </div>
+        
+        <aside>
+            <div class="info-card">
+                <h3>The Global HQ</h3>
+                <p><strong>Address:</strong> Strathmore Plaza, 4th Floor, Nairobi, Kenya</p>
+                <p><strong>Direct Line:</strong> +254 107 150 329</p>
+                <p><strong>General Inquiry:</strong> office@skyways.com</p>
+                <p><strong>Concierge:</strong> vip@skyways.com</p>
+                <p><strong>Hours:</strong> 24/7 Global Support</p>
+                
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.7771738182446!2d36.81204929999999!3d-1.3089602!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f112e9eff4827%3A0x17a918597484c8ea!2sStrathmore%20University!5e0!3m2!1sen!2ske!4v1773082764184!5m2!1sen!2ske" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </aside>
+    </section>
+
+    <section class="team-directory">
+        <h2 style="font-size: 2.5rem;">The Executive Directory</h2>
+        <div class="team-grid">
+            <div class="team-contact-card">
+                <h4>Natasha Wekesa</h4>
+                <p>CEO</p>
+                <a href="mailto:n.wekesa@skyways.com">n.wekesa@skyways.com</a>
+            </div>
+            <div class="team-contact-card">
+                <h4>Taha Hebatullah</h4>
+                <p>Operations</p>
+                <a href="mailto:t.hebatullah@skyways.com">t.hebatullah@skyways.com</a>
+            </div>
+            <div class="team-contact-card">
+                <h4>Valencia Wanjiru</h4>
+                <p>Finance</p>
+                <a href="mailto:v.wanjiru@skyways.com">v.wanjiru@skyways.com</a>
+            </div>
+            <div class="team-contact-card">
+                <h4>Lincoln Lusimba</h4>
+                <p>Marketing</p>
+                <a href="mailto:l.lusimba@skyways.com">l.lusimba@skyways.com</a>
+            </div>
+            <div class="team-contact-card">
+                <h4>Wayne Kinegeni</h4>
+                <p>HR</p>
+                <a href="mailto:w.kinegeni@skyways.com">w.kinegeni@skyways.com</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="faq-item">
+            <h4>What is the typical response time?</h4>
+            <p>Our goal is to respond to all luxury inquiries within 60 minutes, 24/7, 365 days a year.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Do you handle corporate group bookings?</h4>
+            <p>Yes, our dedicated Corporate Travel team specializes in handling group logistics for executive retreats and global conferences.</p>
+        </div>
+    </section>
+
+    <section class="partner-wrap">
+        <div class="partner-flex">
+            <span>EMIRATES</span>
+            <span>BELMOND</span>
+            <span>QATAR AIRWAYS</span>
+            <span>AMAN</span>
+            <span>ST. REGIS</span>
+            <span>NETJETS</span>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <h2>Reach Out Today for Luxury Travel Assistance</h2>
+        <p style="margin-bottom: 30px; letter-spacing: 2px;">Your next horizon is only a conversation away.</p>
+        <a href="membership.html" class="btn btn-gold">Join the Community</a>
+    </section>
+
+    <footer>
+        <div class="footer-col">
+            <h2 class="logo-text" style="color:var(--gold); font-size: 1.5rem;">SKYWAYS</h2>
+            <p style="margin-top: 20px;">Redefining luxury travel since 2024. Your premier portal for bespoke global experiences.</p>
+        </div>
+        <div class="footer-col">
+            <h4>The Collective</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="membership.html">Membership</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact HQ</h4>
+            <ul>
+                <li>Nairobi, Kenya</li>
+                <li>+254 702 508 395</li>
+                <li>office@skyways.com</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Travel Journal</h4>
+            <p>Subscribe for exclusive destination guides.</p>
+            <div class="newsletter-input">
+                <input type="email" placeholder="Email Address">
+                <button>Join</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 80) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+    </script>
+</body>
+</html>

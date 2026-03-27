@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYWAYS | The World's Leading Luxury Travel Community</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0A2540;
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --off-white: #F9F9F9;
+            --text-gray: #666;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* 1. RESET & BASE STYLES */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; color: var(--navy); line-height: 1.7; overflow-x: hidden; }
+        h1, h2, h3, h4, .serif { font-family: 'Playfair Display', serif; font-weight: 400; }
+        a { text-decoration: none; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* 2. NAVIGATION BLOCK */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between; /* This separates logo and links */
+    align-items: center;
+    z-index: 2000;
+    transition: var(--transition);
+    background: rgba(10, 37, 64, 0.2); /* Slight tint so you can see it */
+}
+
+nav.scrolled {
+    background: var(--navy);
+    padding: 10px 5%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+}
+
+/* Favicon/Icon (Diamond Shape) */
+.favicon-diamond {
+    width: 20px;
+    height: 20px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    border: 1px solid var(--white);
+    position: relative;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+/* Luxury Gold Text */
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    text-decoration: none;
+    position: relative;
+    background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 5s infinite linear;
+    background-size: 200% auto;
+}
+
+.stars {
+    position: absolute;
+    font-size: 8px;
+    top: -8px;
+    right: -12px;
+    -webkit-text-fill-color: var(--gold);
+    animation: twinkle 2s infinite alternate;
+}
+
+/* The Menu Items */
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a { 
+    color: var(--white) !important; 
+    font-size: 0.75rem; 
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+    opacity: 0.9;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--gold) !important;
+    opacity: 1;
+}
+
+/* Underline effect for links */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--gold);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.btn-nav { 
+    border: 1px solid var(--gold); 
+    padding: 8px 18px !important; 
+    color: var(--gold) !important; 
+}
+
+/* Keyframes */
+@keyframes shimmer { to { background-position: 200% center; } }
+@keyframes twinkle { from { opacity: 0.3; } to { opacity: 1; } }
+        /* 3. HERO BLOCK */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--white);
+            background: linear-gradient(rgba(10,37,64,0.4), rgba(10,37,64,0.4)), 
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+        }
+        .hero-content { max-width: 900px; animation: fadeInUp 1.5s ease; }
+        .hero h1 { font-size: clamp(3rem, 8vw, 5.5rem); margin-bottom: 20px; line-height: 1.1; }
+        .hero p { font-size: 1.1rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 40px; font-weight: 300; }
+        .hero-btns .btn { 
+            padding: 18px 40px; border: 1px solid var(--gold); margin: 10px;
+            display: inline-block; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;
+        }
+        .btn-gold { background: var(--gold); color: var(--white); }
+        .btn-gold:hover { background: transparent; color: var(--gold); transform: translateY(-3px); }
+        .btn-outline { color: var(--white); }
+        .btn-outline:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
+
+        /* 4. STATISTICS BLOCK */
+        .stats-bar {
+            background: var(--navy); color: var(--gold); padding: 60px 10%;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            text-align: center; gap: 30px;
+        }
+        .stat-item h2 { font-size: 3rem; margin-bottom: 5px; }
+        .stat-item p { color: var(--white); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* 5. INTRO SECTION BLOCK */
+        .section-padding { padding: 120px 10%; text-align: center; }
+        .section-title { font-size: 3rem; margin-bottom: 20px; color: var(--navy); }
+        .section-subtitle { color: var(--text-gray); max-width: 700px; margin: 0 auto 60px; font-size: 1.1rem; }
+
+        /* 6. FEATURED DESTINATIONS BLOCK */
+        .dest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .dest-card { position: relative; height: 450px; overflow: hidden; cursor: pointer; }
+        .dest-card img { width: 100%; height: 100%; object-fit: cover; transition: 1.5s; }
+        .dest-card:hover img { transform: scale(1.1); }
+        .dest-info { 
+            position: absolute; bottom: 0; width: 100%; padding: 40px;
+            background: linear-gradient(transparent, rgba(10,37,64,0.9)); color: var(--white); text-align: left;
+        }
+        .dest-info h3 { font-size: 1.8rem; margin-bottom: 10px; }
+
+        /* 7. MEMBERSHIP TIERS BLOCK */
+        .membership-section { background: var(--off-white); padding: 120px 10%; text-align: center; }
+        .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 50px; }
+        .tier-card { 
+            background: var(--white); padding: 60px 40px; border: 1px solid #eee;
+            transition: var(--transition);
+        }
+        .tier-card:hover { transform: translateY(-15px); border-color: var(--gold); box-shadow: 0 30px 60px rgba(0,0,0,0.05); }
+        .tier-card h3 { color: var(--gold); font-size: 2rem; margin-bottom: 20px; }
+        .tier-card ul { margin-bottom: 40px; text-align: left; }
+        .tier-card li { margin-bottom: 15px; font-size: 0.9rem; color: var(--text-gray); border-bottom: 1px solid #f0f0f0; padding-bottom: 10px; }
+
+        /* 8. PARTNER LOGOS BLOCK */
+        .partners-section { padding: 80px 5%; background: var(--white); border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+        .partners-track { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 40px; opacity: 0.6; }
+        .partners-track img { height: 40px; filter: grayscale(1); transition: 0.3s; cursor: pointer; }
+        .partners-track img:hover { filter: grayscale(0); opacity: 1; transform: scale(1.1); }
+
+        /* 9. TESTIMONIALS BLOCK */
+        .testimonials { padding: 120px 15%; background: var(--navy); color: var(--white); position: relative; }
+        .testimonial-content p { font-size: 2rem; font-family: 'Playfair Display', serif; font-style: italic; line-height: 1.4; margin-bottom: 30px; }
+        .testimonial-author { display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .testimonial-author img { width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--gold); }
+
+        /* 10. CALL TO ACTION BANNER BLOCK */
+        .cta-banner { 
+            height: 400px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(10,37,64,0.7), rgba(10,37,64,0.7)), 
+                        url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1920&q=80') fixed center;
+            color: var(--white); text-align: center;
+        }
+
+        /* 11. BLOG HIGHLIGHTS BLOCK */
+        .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; text-align: left; }
+        .blog-item img { height: 250px; width: 100%; object-fit: cover; margin-bottom: 20px; }
+        .blog-item h4 { font-size: 1.4rem; margin-bottom: 10px; color: var(--navy); }
+        .blog-item p { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 15px; }
+
+        /* 12. TEAM SECTION BLOCK */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-top: 60px; }
+        .member-card { text-align: left; position: relative; }
+        .member-img { width: 100%; aspect-ratio: 1/1.2; background: #eee; margin-bottom: 20px; overflow: hidden; }
+        .member-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: 0.5s; }
+        .member-card:hover img { filter: grayscale(0); transform: scale(1.05); }
+        .member-role { color: var(--gold); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px; font-weight: 600; }
+        .member-name { font-size: 1.4rem; margin: 5px 0; }
+        .member-contact { font-size: 0.8rem; color: var(--text-gray); opacity: 0; transition: 0.3s; }
+        .member-card:hover .member-contact { opacity: 1; }
+
+        /* 13. BOOKING INQUIRY BLOCK */
+        .booking-section { padding: 100px 10%; background: var(--off-white); }
+        .booking-container { background: var(--white); padding: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; box-shadow: 0 40px 80px rgba(0,0,0,0.05); }
+        .booking-form input, .booking-form select, .booking-form textarea { width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid #eee; font-family: inherit; }
+        .booking-form button { width: 100%; padding: 20px; background: var(--navy); color: var(--white); border: none; cursor: pointer; letter-spacing: 2px; text-transform: uppercase; }
+
+        /* 14. IMAGE GALLERY BLOCK */
+        .gallery-strip { display: grid; grid-template-columns: repeat(6, 1fr); height: 250px; }
+        .gallery-item { overflow: hidden; }
+        .gallery-item img { height: 100%; width: 100%; object-fit: cover; transition: 0.5s; cursor: pointer; }
+        .gallery-item:hover img { transform: scale(1.1); filter: brightness(0.8); }
+
+        /* 15. FOOTER BLOCK */
+        footer { background: var(--navy); color: var(--white); padding: 100px 10% 40px; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px; border-top: 1px solid rgba(212,175,55,0.2); }
+        .footer-col h4 { color: var(--gold); margin-bottom: 30px; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
+        .footer-col p, .footer-col li { font-size: 0.85rem; opacity: 0.7; margin-bottom: 12px; font-weight: 300; }
+        .footer-col a { color: var(--white); }
+        .footer-col a:hover { color: var(--gold); }
+        .newsletter-input { display: flex; gap: 10px; margin-top: 20px; }
+        .newsletter-input input { padding: 12px; background: transparent; border: 1px solid #444; color: white; flex: 1; }
+        .newsletter-input button { padding: 12px 20px; background: var(--gold); border: none; color: var(--white); cursor: pointer; }
+        .social-icons { display: flex; gap: 15px; margin-top: 30px; }
+        .social-icons a { font-size: 1.2rem; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 16. RESPONSIVENESS */
+        @media (max-width: 1024px) {
+    /* REMOVE 'display: none' and add this: */
+    nav {
+        padding: 10px 3%; /* Give more room on small screens */
+    }
+    
+    .nav-links {
+        display: flex; /* Ensure they stay visible */
+        gap: 10px;    /* Shrink the gap so they fit */
+    }
+
+    .nav-links a {
+        font-size: 0.6rem; /* Make text smaller so it doesn't wrap */
+        letter-spacing: 1px;
+    }
+
+    .logo-text {
+        font-size: 1.2rem; /* Shrink logo on mobile */
+    }
+    
+    .favicon-diamond {
+        width: 15px;
+        height: 15px; /* Shrink icon on mobile */
+    }
+    
+    .btn-nav {
+        padding: 5px 10px !important; /* Make the Join button smaller */
+    }
+}
+
+/* Add this to handle very small phones (iPhone SE, etc.) */
+@media (max-width: 480px) {
+    .nav-links {
+        gap: 5px;
+    }
+    .nav-links a {
+        font-size: 0.5rem;
+    }
+    .logo-text {
+        letter-spacing: 2px;
+    }
+}
+        /* LUXURY LOGO STYLING */
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+}
+
+/* Favicon/Icon Replacement (Diamond Shape) */
+.favicon-diamond {
+    width: 25px;
+    height: 25px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    border: 1px solid var(--white);
+    position: relative;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+.favicon-diamond::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 1px solid var(--navy);
+}
+
+/* Text Styling */
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: 6px;
+    text-decoration: none;
+    position: relative;
+    background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.3));
+    animation: shimmer 5s infinite linear;
+    background-size: 200% auto;
+}
+
+/* Luxury Stars */
+.stars {
+    display: block;
+    position: absolute;
+    font-size: 8px;
+    top: -10px;
+    right: -15px;
+    -webkit-text-fill-color: var(--gold);
+    letter-spacing: 2px;
+    animation: twinkle 2s infinite alternate;
+}
+
+/* Animations */
+@keyframes shimmer {
+    to { background-position: 200% center; }
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.1); }
+}
+
+/* Ensure Nav Links are visible */
+.nav-links li a {
+    display: block;
+    padding: 5px 10px;
+}
+    </style>
+</head>
+<body>
+<nav id="navbar">
+    <div class="logo-wrapper">
+        <div class="favicon-diamond"></div>
+        <a href="index.html" class="logo-text">
+            SKYWAYS
+            <span class="stars">✦ ✦ ✦</span>
+        </a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="team.html">Our Team</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="join.html" class="btn-nav">Join Now</a></li>
+    </ul>
+</nav>
+  
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>Define Your Journey</p>
+            <h1>Explore the World With Skyways</h1>
+            <div class="hero-btns">
+                <a href="booking.html" class="btn btn-gold">Book Your Trip</a>
+                <a href="destinations.html" class="btn btn-outline">Discover Destinations</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <div class="stat-item"><h2>150+</h2><p>Luxury Properties</p></div>
+        <div class="stat-item"><h2>25k</h2><p>Global Members</p></div>
+        <div class="stat-item"><h2>12</h2><p>Private Jet Partners</p></div>
+        <div class="stat-item"><h2>100%</h2><p>Bespoke Service</p></div>
+    </div>
+
+    <section class="section-padding">
+        <h2 class="section-title">A Life Less Ordinary</h2>
+        <p class="section-subtitle">Skyways is more than travel. It is a portal to the world’s most exclusive destinations, curated for those who demand excellence in every mile traveled.</p>
+    </section>
+
+    <section class="section-padding" id="destinations" style="padding-top: 0;">
+        <div class="dest-grid">
+            <div class="dest-card">
+                <img src="https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&w=600&q=80" alt="Alps">
+                <div class="dest-info"><h3>Swiss Alps</h3><p>Winter wonderlands in absolute luxury.</p></div>
+            </div>
+            <div class="dest-card">
+                <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80" alt="Safari">
+                <div class="dest-info"><h3>Maasai Mara</h3><p>The ultimate private safari experience.</p></div>
+            </div>
+            <div class="dest-card">
+                <img src="https://images.unsplash.com/photo-1506929199175-6ce00e79565c?auto=format&fit=crop&w=600&q=80" alt="Maldives">
+                <div class="dest-info"><h3>Maldives</h3><p>Bespoke overwater villas and azure seas.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="membership-section" id="membership">
+        <h2 class="section-title">The Membership</h2>
+        <p class="section-subtitle">Unlock a world of privileges designed for the discerning traveler.</p>
+        <div class="tier-grid">
+            <div class="tier-card">
+                <h3>Silver</h3>
+                <ul>
+                    <li>Regional Lounge Access</li>
+                    <li>24/7 Concierge Support</li>
+                    <li>Curated Travel Guides</li>
+                </ul>
+                <a href="join.html" class="btn btn-gold">Join Silver</a>
+            </div>
+            <div class="tier-card">
+                <h3>Gold</h3>
+                <ul>
+                    <li>Global Lounge Access</li>
+                    <li>Priority Suite Upgrades</li>
+                    <li>Private Driver in 50 Cities</li>
+                </ul>
+                <a href="join.html" class="btn btn-gold">Join Gold</a>
+            </div>
+            <div class="tier-card">
+                <h3>Platinum</h3>
+                <ul>
+                    <li>Private Jet Booking Priority</li>
+                    <li>Personal Travel Butler</li>
+                    <li>Invite-Only Global Events</li>
+                </ul>
+                <a href="join.html" class="btn btn-gold">Join Platinum</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="partners-section">
+        <div class="partners-track">
+            <span>EMIRATES</span>
+            <span>MARRIOTT</span>
+            <span>HILTON</span>
+            <span>FOUR SEASONS</span>
+            <span>QATAR AIRWAYS</span>
+            <span>ROYAL CARIBBEAN</span>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="testimonial-content">
+            <p>"Skyways transformed our trip to the Serengeti into a lifetime memory. The attention to detail was beyond five stars."</p>
+            <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80" alt="Member">
+                <div>
+                    <strong>Sophia Reynolds</strong><br><small>Platinum Member since 2022</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title">Travel Journal</h2>
+        <div class="blog-grid">
+            <div class="blog-item">
+                <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80" alt="Beach">
+                <h4>Hidden Gems of the Amalfi Coast</h4>
+                <p>Explore the secret coves and private dining spots of Italy's most famous coastline...</p>
+                <a href="#" style="color:var(--gold)">Read More →</a>
+            </div>
+            <div class="blog-item">
+                <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80" alt="Dining">
+                <h4>Dining Under the Stars: Dubai</h4>
+                <p>The desert's most exclusive culinary experiences revealed for our Gold members...</p>
+                <a href="#" style="color:var(--gold)">Read More →</a>
+            </div>
+            <div class="blog-item">
+                <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80" alt="Aviation">
+                <h4>The Future of Private Aviation</h4>
+                <p>A look into the next generation of sustainable and silent luxury travel...</p>
+                <a href="#" style="color:var(--gold)">Read More →</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-banner">
+        <div>
+            <h2 class="serif" style="font-size: 3rem; margin-bottom: 20px;">Ready for Your Next Escape?</h2>
+            <a href="#booking" class="btn btn-gold">Contact an Advisor</a>
+        </div>
+    </div>
+
+    <section class="section-padding" id="team">
+        <h2 class="section-title">The Executive Board</h2>
+        <div class="team-grid">
+            <div class="member-card">
+                <img src="photo3.jpeg" alt="Natasha Wekesa" class="member-img">
+                <p class="member-role">CEO</p>
+                <h4 class="member-name">Natasha Wekesa</h4>
+                <p class="member-contact">n.wekesa@skyways.com</p>
+            </div>
+            <div class="member-card">
+                <img src="photo4.jpeg" alt="Taha Hebatullah" class="member-img">
+                <p class="member-role">Operations Manager</p>
+                <h4 class="member-name">Taha Hebatullah</h4>
+                <p class="member-contact">t.hebatullah@skyways.com</p>
+            </div>
+            <div class="member-card">
+                <img src="photo1.jpeg" alt="Valencia Wanjiru" class="member-img">
+                <p class="member-role">Finance Manager</p>
+                <h4 class="member-name">Valencia Wanjiru</h4>
+                <p class="member-contact">v.wanjiru@skyways.com</p>
+            </div>
+            <div class="member-card">
+             <img src="photo5.jpeg" alt="Valencia Wanjiru" class="member-img">
+                <p class="member-role">Marketing Manager</p>
+                <h4 class="member-name">Lincoln Lusimba</h4>
+                <p class="member-contact">l.lusimba@skyways.com</p>
+            </div>
+            <div class="member-card">
+                 <img src="photo6.jpeg" alt="Valencia Wanjiru" class="member-img">
+                <p class="member-role">HR Director</p>
+                <h4 class="member-name">Wayne Kinegeni</h4>
+                <p class="member-contact">w.kinegeni@skyways.com</p>
+            </div>
+            <div class="member-card">
+                 <img src="photo2.jpeg" alt="Lual Majur" class="member-img">
+                <p class="member-role">Travel Consultant</p>
+                <h4 class="member-name">Lual Majur</h4>
+                <p class="member-contact">L.majur@skyways.com</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-section" id="booking">
+        <div class="booking-container">
+            <div style="text-align: left;">
+                <h2 class="serif" style="font-size: 2.5rem; margin-bottom: 20px;">Bespoke Inquiries</h2>
+                <p style="color:var(--text-gray);">Tell us your dream destination, and our specialists will craft a journey tailored specifically to you.</p>
+            </div>
+            <form class="booking-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <select>
+                    <option>Preferred Destination</option>
+                    <option>Europe</option>
+                    <option>Africa</option>
+                    <option>Asia / Pacific</option>
+                </select>
+                <textarea rows="4" placeholder="Message"></textarea>
+                <button type="submit">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <div class="gallery-strip">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=400&q=80"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=400&q=80"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=400&q=80"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?auto=format&fit=crop&w=400&q=80"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=400&q=80"></div>
+    </div>
+
+    <section class="section-padding">
+        <h2 class="section-title">Curated Knowledge</h2>
+        <div style="max-width: 800px; margin: 0 auto; text-align: left;">
+            <p style="margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;"><strong>How do I apply for Platinum Membership?</strong><br>Platinum is strictly by referral or invitation after 12 months of Gold status.</p>
+            <p style="margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;"><strong>Are pets allowed on private jet transfers?</strong><br>Yes, Skyways is fully pet-friendly across all private aviation partners.</p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-col">
+            <h2 class="logo" style="color:var(--gold)">SKYWAYS</h2>
+            <p>Redefining travel for the global elite. From private island escapes to bespoke safari adventures, we provide exclusive access to the extraordinary.</p>
+            <p><strong>HQ:</strong> Strathmore Plaza, Nairobi, Kenya</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="membership.html">Membership</a></li>
+                <li><a href="team.html">Our Team</a></li>
+                <li><a href="join.html">Join Now</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Board</h4>
+            <p><strong>CEO:</strong> Natasha Wekesa</p>
+            <p><strong>Operations Manager:</strong> Taha Hebatullah</p>
+            <p><strong>Finance:</strong> Valencia Wanjiru</p>
+            <p><strong>Marketing Manager:</strong>Lincoln Lusimba</p>
+            <p><strong>Travel Consultant:</strong>Lual Majur</p>
+            <p><strong>HR and Customer Service Representative:</strong>Wayne Kinegeni</p>
+        </div>
+       <div class="footer-col">
+    <h4 class="cinzel" style="color:var(--gold); margin-bottom: 20px;">Luxury Journal</h4>
+    <p style="font-size: 0.8rem; margin-bottom: 15px; opacity: 0.8;">Subscribe for exclusive travel invitations and community updates.</p>
+    
+    <form action="https://formspree.io/f/xwvrlkgz" method="POST" style="display: flex; flex-direction: column; gap: 10px;">
+        <input type="email" name="newsletter_email" placeholder="Your Email Address" required 
+               style="padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid #444; color: white; outline: none;">
+        
+        <input type="hidden" name="source" value="Footer Newsletter">
+        
+        <button type="submit" style="padding: 12px; background: var(--gold); border: none; color: var(--navy); font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;">
+            Subscribe
+        </button>
+    </form>
+    </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling and Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

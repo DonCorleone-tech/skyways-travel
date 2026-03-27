@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYWAYS | Our Story & Vision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal: #004d4d;
+            --cream: #fff5e6;
+            --gold: #d4af37;
+            --white: #FFFFFF;
+            --text: #2d2d2d;
+            --transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        /* 1. RESET & CORE STYLES */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; color: var(--text); background-color: var(--white); line-height: 1.8; overflow-x: hidden; }
+        h1, h2, h3, .serif { font-family: 'Lora', serif; font-weight: 400; color: var(--teal); }
+
+        /* 2. NAVIGATION (Teal/Cream Palette) */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 25px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 2000; transition: var(--transition);
+        }
+        nav.scrolled { background: var(--teal); padding: 15px 5%; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+        .logo-wrapper { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .favicon-diamond {
+            width: 22px; height: 22px; background: var(--gold); transform: rotate(45deg);
+            border: 1px solid var(--cream); position: relative;
+        }
+        .logo-text {
+            font-family: 'Lora', serif; font-weight: 700; font-size: 1.8rem;
+            letter-spacing: 5px; text-decoration: none;
+            background: linear-gradient(to right, #d4af37, #f7e7ce, #b38728);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-size: 200% auto; animation: shimmer 5s infinite linear;
+        }
+
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { color: var(--cream); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* 3. HERO SECTION (Teal Overlay) */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--cream);
+            background: linear-gradient(rgba(0, 77, 77, 0.6), rgba(0, 77, 77, 0.6)), 
+                        url('https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+        }
+        .hero-content { max-width: 900px; animation: fadeIn 2s ease; }
+        .hero h1 { font-size: clamp(3rem, 7vw, 5rem); color: var(--cream); margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 40px; }
+        .btn { padding: 18px 40px; border: 1px solid var(--gold); display: inline-block; color: var(--cream); letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; }
+        .btn-gold { background: var(--gold); border: none; margin-right: 15px; }
+        .btn-gold:hover { background: transparent; border: 1px solid var(--gold); }
+
+        /* 4. BLOCK 1 & 2: HISTORY & MISSION */
+        .about-intro { padding: 120px 10%; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-text h2 { font-size: 2.8rem; margin-bottom: 30px; }
+        .mission-box { background: var(--cream); padding: 50px; border-left: 5px solid var(--gold); margin-top: 40px; }
+
+        /* BLOCK 4: CORE VALUES */
+        .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 100px 10%; background: var(--teal); color: var(--cream); }
+        .value-card h3 { color: var(--gold); margin-bottom: 15px; }
+
+        /* BLOCK 11: CSR / SUSTAINABILITY */
+        .csr-section { padding: 100px 10%; background: #f4f7f7; display: flex; align-items: center; gap: 50px; }
+
+        /* BLOCK 5: TEAM PREVIEW (About style) */
+        .team-section { padding: 120px 10%; text-align: center; }
+        .team-circles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px; margin-top: 60px; }
+        .member-circle { text-align: center; }
+        .circle-img { width: 150px; height: 150px; border-radius: 50%; background: #eee; margin: 0 auto 20px; overflow: hidden; border: 3px solid var(--gold); transition: var(--transition); }
+        .circle-img img { width: 100%; height: 100%; object-fit: cover; }
+        .member-circle:hover .circle-img { transform: scale(1.1) rotate(5deg); }
+        .member-email { font-size: 0.8rem; color: var(--gold); opacity: 0; }
+        .member-circle:hover .member-email { opacity: 1; }
+
+        /* 5. FOOTER (Teal Palette) */
+        footer { background: var(--teal); color: var(--cream); padding: 100px 10% 50px; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px; }
+        .footer-col h4 { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 30px; text-transform: uppercase; }
+        .footer-col ul li { list-style: none; margin-bottom: 15px; font-size: 0.85rem; opacity: 0.8; }
+        .footer-col a { color: var(--cream); text-decoration: none; }
+        .newsletter-btn { background: var(--gold); color: var(--teal); padding: 10px 20px; border: none; font-weight: bold; }
+
+        /* ANIMATIONS */
+        @keyframes shimmer { to { background-position: 200% center; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 968px) {
+            .about-intro, footer, .team-circles, .values-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo-wrapper">
+            <div class="favicon-diamond"></div>
+            <a href="index.html" class="logo-text">SKYWAYS</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>Our Legacy, Your Future</p>
+            <h1>Discover Skyways: Our Story & Vision</h1>
+            <div style="margin-top: 30px;">
+                <a href="team.html" class="btn btn-gold">Meet Our Team</a>
+                <a href="membership.html" class="btn">Explore Membership</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-intro">
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80" alt="Skyways History">
+        </div>
+        <div class="about-text">
+            <h2>Crafting Excellence Since 2005</h2>
+            <p>Founded on the principle that travel should be more than just movement, Skyways began as a small boutique concierge in Nairobi. Today, we are a global leader in bespoke luxury experiences.</p>
+            <div class="mission-box">
+                <h3 class="serif">Our Mission</h3>
+                <p>To redefine the standard of luxury travel by providing unparalleled access, absolute privacy, and service that anticipates every desire before it is spoken.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="values-grid">
+        <div class="value-card"><h3>Exclusivity</h3><p>Access to the inaccessible.</p></div>
+        <div class="value-card"><h3>Integrity</h3><p>Transparent and ethical service.</p></div>
+        <div class="value-card"><h3>Innovation</h3><p>Leading the future of travel.</p></div>
+        <div class="value-card"><h3>Passion</h3><p>Love for the world we explore.</p></div>
+    </div>
+<section class="team-section">
+    <h2 class="serif">The Visionaries</h2>
+    <div class="team-circles">
+        
+        <div class="member-circle">
+            <div class="circle-img">
+                <img src="photo3.jpeg" alt="Natasha Wekesa - CEO">
+            </div>
+            <h4>Natasha Wekesa</h4>
+            <p style="color:var(--gold); font-size: 0.8rem;">CEO & Founder</p>
+            <p class="member-email">n.wekesa@skyways.com</p>
+        </div>
+
+        <div class="member-circle">
+            <div class="circle-img">
+                <img src="photo4.jpeg" alt="Taha Hebatullah - Operations">
+            </div>
+            <h4>Taha Hebatullah</h4>
+            <p style="color:var(--gold); font-size: 0.8rem;">Operations Manager</p>
+            <p class="member-email">t.hebatullah@skyways.com</p>
+        </div>
+
+        <div class="member-circle">
+            <div class="circle-img">
+                <img src="photo1.jpeg" alt="Valencia Wanjiru - Finance">
+            </div>
+            <h4>Valencia Wanjiru</h4>
+            <p style="color:var(--gold); font-size: 0.8rem;">Finance Director</p>
+            <p class="member-email">v.wanjiru@skyways.com</p>
+        </div>
+
+        <div class="member-circle">
+            <div class="circle-img">
+                <img src="photo5.jpeg" alt="Lincoln Lusimba - Marketing">
+            </div>
+            <h4>Lincoln Lusimba</h4>
+            <p style="color:var(--gold); font-size: 0.8rem;">Marketing Manager</p>
+            <p class="member-email">l.lusimba@skyways.com</p>
+        </div>
+
+        <div class="member-circle">
+            <div class="circle-img">
+                <img src="photo6.jpeg" alt="Wayne Kinegeni - HR">
+            </div>
+            <h4>Wayne Kinegeni</h4>
+            <p style="color:var(--gold); font-size: 0.8rem;">HR Director</p>
+            <p class="member-email">w.kinegeni@skyways.com</p>
+        </div>
+        <div class="member-circle">
+            <div class="circle-img">
+                <img src="photo2.jpeg" alt="Lual Majur - Travel Consultant">
+            </div>
+            <h4>Lual Majur</h4>
+            <p style="color:var(--gold); font-size: 0.8rem;">Travel Consultant</p>
+            <p class="member-email">l.majur@skyways.com</p>
+        </div>
+    </div>
+</section>
+   
+    </section>
+
+    <section style="background: var(--teal); color: var(--cream); padding: 80px 10%; text-align: center;">
+        <h2 style="color: var(--cream); margin-bottom: 20px;">Ready to Elevate Your Perspective?</h2>
+        <a href="contact.html" class="btn btn-gold">Begin Your Journey</a>
+    </section>
+
+    <footer>
+        <div class="footer-col">
+            <h2 class="serif" style="color:var(--gold)">SKYWAYS</h2>
+            <p style="margin-top: 20px;">The world's premier portal for luxury explorers. Headquartered in Nairobi, serving the globe.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Inquiry</h4>
+            <ul>
+                <li>Strathmore Plaza, Nairobi</li>
+                <li>office@skyways.com</li>
+                <li>+254 702 508 395</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="team.html">The Board</a></li>
+                <li><a href="membership.html">Join Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+    <h4 class="cinzel" style="color:var(--gold); margin-bottom: 20px;">Luxury Journal</h4>
+    <p style="font-size: 0.8rem; margin-bottom: 15px; opacity: 0.8;">Subscribe for exclusive travel invitations and community updates.</p>
+    
+    <form action="https://formspree.io/f/xwvrlkgz" method="POST" style="display: flex; flex-direction: column; gap: 10px;">
+        <input type="email" name="newsletter_email" placeholder="Your Email Address" required 
+               style="padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid #444; color: white; outline: none;">
+        
+        <input type="hidden" name="source" value="Footer Newsletter">
+        
+        <button type="submit" style="padding: 12px; background: var(--gold); border: none; color: var(--navy); font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;">
+            Subscribe
+        </button>
+    </form>
+    </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 80) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+    </script>
+</body>
+</html>
